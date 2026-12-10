@@ -2032,3 +2032,130 @@ select.lodate-capo__select { padding-left: 18px; }
 .admin-send-link { display: inline-grid; gap: 8px; justify-items: end; max-width: 420px; }
 .admin-badge-pending { background: #FFF6E5; color: #7A5300; border: 1px solid #F2D9A6; white-space: nowrap; }
 .admin-request--done > .admin-btn { justify-self: start; }
+
+/* === Immagine iniziale della homepage: Sant'Alfonso (src/components/SaintHero.tsx) ===
+   I livelli (public/hero) hanno sopra il dipinto una fascia di sfondo ricostruito: l'immagine
+   segue l'altezza dello schermo, così la testa del santo resta sempre sotto il menù. */
+.site section.saint-hero { padding: 0; }
+.saint-hero {
+  --site-top: 139px;
+  --p: 0;
+  --mx: 0;
+  --my: 0;
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 520px;
+  margin-top: calc(-1 * var(--site-top));
+  overflow: hidden;
+  /* stesso colore del fumo scuro sul bordo dell'immagine */
+  background: #140f0b;
+  isolation: isolate;
+}
+.saint-hero__layer { position: absolute; inset: 0; will-change: transform; }
+.saint-hero__breath { position: absolute; inset: 0; }
+.saint-hero picture { position: absolute; inset: 0; }
+.saint-hero img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  user-select: none;
+}
+/* lo sfondo sfuma a destra nel colore della sezione (schermi più larghi dell'immagine) */
+.saint-hero__bg img {
+  -webkit-mask-image: linear-gradient(to right, #000 82%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 82%, transparent 100%);
+}
+/* sfondo: più lento della pagina; leggermente ingrandito perché i movimenti non scoprano i bordi */
+.saint-hero__bg {
+  transform: translate3d(calc(var(--mx) * -8px), calc(var(--p) * 18vh + var(--my) * -6px), 0) scale(1.08);
+}
+/* santo: un'altra velocità e un piccolo ingrandimento che lo stacca dallo sfondo */
+.saint-hero__fig {
+  transform-origin: 16% 60%;
+  transform: translate3d(calc(var(--mx) * 8px), calc(var(--p) * 6vh + var(--my) * 5px), 0) scale(calc(1.055 + var(--p) * 0.05));
+}
+.saint-hero__breath {
+  transform-origin: 16% 62%;
+  animation: saint-breath 9s ease-in-out infinite alternate;
+}
+.saint-hero.is-paused .saint-hero__breath,
+.saint-hero.is-paused .saint-hero__down { animation-play-state: paused; }
+@keyframes saint-breath {
+  from { transform: scale(1); }
+  to { transform: scale(1.014); }
+}
+/* in alto un velo scuro per leggere il menù; scorrendo l'immagine si scurisce un poco */
+.saint-hero__shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgba(10, 8, 6, 0.6) 0, rgba(10, 8, 6, 0) calc(var(--site-top) + 90px)),
+    rgba(10, 8, 6, calc(var(--p) * 0.55));
+}
+.saint-hero__down {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  width: 46px;
+  height: 46px;
+  margin-left: -23px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(10, 8, 6, 0.25);
+  color: #fff;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: saint-down 2.4s ease-in-out infinite;
+  transition: background var(--t), border-color var(--t);
+}
+.saint-hero__down:hover { background: rgba(10, 8, 6, 0.45); border-color: rgba(255, 255, 255, 0.7); }
+@keyframes saint-down {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+/* schermi verticali: il dipinto al centro, con il santo sempre visibile */
+@media (max-aspect-ratio: 3/4) {
+  .saint-hero img { left: 50%; translate: -46% 0; }
+  .saint-hero__bg img {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%);
+  }
+  .saint-hero__fig { transform-origin: 50% 60%; }
+  .saint-hero__breath { transform-origin: 50% 62%; }
+}
+@media (max-width: 860px) {
+  /* sopra la barra di navigazione in basso */
+  .saint-hero__down { bottom: calc(84px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .saint-hero__bg, .saint-hero__fig { transform: none; }
+  .saint-hero__breath, .saint-hero__down { animation: none; }
+}
+
+/* Menù sopra l'immagine iniziale (solo in homepage, finché la foto è sotto) */
+.topbar, .site-header {
+  transition: background-color 0.35s ease, border-color 0.35s ease, backdrop-filter 0.35s ease;
+}
+.topbar.is-over-hero { background: transparent; }
+.site-header.is-over-hero {
+  background: transparent;
+  border-bottom-color: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.site-header.is-over-hero .nav > a,
+.site-header.is-over-hero .nav > div > button.nav-item { color: rgba(255, 255, 255, 0.88); }
+.site-header.is-over-hero .nav > a:hover,
+.site-header.is-over-hero .nav > div > button.nav-item:hover,
+.site-header.is-over-hero .nav > a.active,
+.site-header.is-over-hero .nav > div > button.nav-item.active { color: #fff; background: rgba(255, 255, 255, 0.14); }
+.site-header.is-over-hero .icon-btn { color: #fff; border-color: rgba(255, 255, 255, 0.38); }
+.site-header.is-over-hero .icon-btn:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.7); }

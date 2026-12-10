@@ -6,7 +6,7 @@ import { useEffect } from "react";
 /** Card e foto che compaiono con una dissolvenza leggera quando entrano nello schermo. */
 const TARGETS = ".card, .ris-cat, main figure, main img";
 /** Escluse: lo slideshow della homepage, le schede aperte (eventi, avvisi) e chi chiede di non animare. */
-const EXCLUDE = ".hero, [role='dialog'], .ev-overlay, .no-reveal";
+const EXCLUDE = ".hero, .saint-hero, [role='dialog'], .ev-overlay, .no-reveal";
 /** Dopo l'animazione si tolgono le classi, così tornano gli effetti al passaggio del mouse delle card. */
 const CLEANUP_MS = 1300;
 

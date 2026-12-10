@@ -45,6 +45,19 @@ function subscribeTheme(onChange: () => void) {
   return () => obs.disconnect();
 }
 
+/** true quando si è scesi oltre l'immagine iniziale della homepage. */
+function subscribeScroll(onChange: () => void) {
+  window.addEventListener("scroll", onChange, { passive: true });
+  window.addEventListener("resize", onChange);
+  return () => {
+    window.removeEventListener("scroll", onChange);
+    window.removeEventListener("resize", onChange);
+  };
+}
+function readPastHero(): boolean {
+  return window.scrollY > window.innerHeight - 180;
+}
+
 function readTheme(): "light" | "dark" {
   return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
 }
@@ -53,6 +66,9 @@ export default function Header() {
   const pathname = usePathname();
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const theme = useSyncExternalStore(subscribeTheme, readTheme, () => "light" as const);
+  // in homepage il menù è trasparente sopra la foto di Sant'Alfonso, finché non la si supera
+  const pastHero = useSyncExternalStore(subscribeScroll, readPastHero, () => false);
+  const overHero = pathname === "/" && !pastHero;
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   // cambio di pagina: il menù a tendina si chiude
@@ -90,7 +106,7 @@ export default function Header() {
 
   return (
     <>
-    <div className="topbar">
+    <div className={`topbar${overHero ? " is-over-hero" : ""}`}>
       <div className="container">
         <nav className="topbar__nav">
           {topbarItems.map((item) => (
@@ -105,13 +121,13 @@ export default function Header() {
         </nav>
       </div>
     </div>
-    <header className="site-header">
+    <header className={`site-header${overHero ? " is-over-hero" : ""}`}>
       <div className="container">
         <div className="site-header__bar">
           <Link href="/" className="brand">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={theme === "dark" ? "/logo-dark.avif" : "/logo-light.avif"}
+              src={theme === "dark" || overHero ? "/logo-dark.avif" : "/logo-light.avif"}
               alt="Sant'Alfonso"
               width={661}
               height={132}

@@ -6,6 +6,7 @@ import { articles, events, announcements } from "@/db/schema";
 import { formatDate } from "@/lib/utils";
 import EventCardsWithModal from "@/components/EventCardsWithModal";
 import HeroSlideshow from "@/components/HeroSlideshow";
+import SaintHero from "@/components/SaintHero";
 import AnnouncementModal from "@/components/AnnouncementModal";
 import LodateLogo from "@/components/lodate/LodateLogo";
 import { sizedImage } from "@/lib/image-url";
@@ -83,6 +84,7 @@ export default async function HomePage({
 
   return (
     <>
+      <SaintHero />
       <HeroSlideshow />
       {highlightedAnnouncement && <AnnouncementModal announcement={highlightedAnnouncement} />}
 
