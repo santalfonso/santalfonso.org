@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef } from "react";
+import { serif } from "@/lib/fonts";
 
 /**
  * Immagine iniziale della homepage: Sant'Alfonso a tutto schermo, con il menù sopra.
@@ -101,7 +103,7 @@ export default function SaintHero() {
   }, []);
 
   return (
-    <section ref={ref} className="saint-hero" aria-label="Sant'Alfonso Maria de' Liguori">
+    <section ref={ref} className={`saint-hero ${serif.variable}`} aria-labelledby="saint-hero-title">
       <div className="saint-hero__layer saint-hero__bg" aria-hidden="true">
         <Layer name="sfondo" alt="" priority />
       </div>
@@ -111,6 +113,24 @@ export default function SaintHero() {
         </div>
       </div>
       <div className="saint-hero__shade" aria-hidden="true" />
+      <div className="saint-hero__content">
+        <p className="saint-hero__eyebrow">300° Anniversario</p>
+        <h1 id="saint-hero-title" className="saint-hero__title">
+          Ordinazione Sacerdotale
+          <span>di Sant&apos;Alfonso Maria de&apos; Liguori</span>
+        </h1>
+        <p className="saint-hero__date">
+          <span>1726</span>
+          <span className="saint-hero__day">21 Dicembre</span>
+          <span>2026</span>
+        </p>
+        <Link href="/parrocchia/santo-titolare#ordinazione" className="saint-hero__cta">
+          Approfondisci
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </Link>
+      </div>
       <button
         type="button"
         className="saint-hero__down"

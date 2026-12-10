@@ -2140,6 +2140,144 @@ select.lodate-capo__select { padding-left: 18px; }
   .saint-hero__breath, .saint-hero__down { animation: none; }
 }
 
+/* Testo dell'anniversario sulla foto: a destra su desktop, in basso sugli schermi verticali */
+.saint-hero__content {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--site-top) + 2vh);
+  bottom: 0;
+  right: max(var(--gutter, 24px), calc((100vw - 1240px) / 2 + 24px));
+  width: min(560px, 44vw);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  color: #fff;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+  /* scorrendo sale un po' più in fretta e sfuma */
+  transform: translate3d(0, calc(var(--p) * -14vh), 0);
+  opacity: calc(1 - var(--p) * 1.8);
+}
+.saint-hero__content > * { animation: saint-text-in 1s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.saint-hero__content > :nth-child(2) { animation-delay: 0.12s; }
+.saint-hero__content > :nth-child(3) { animation-delay: 0.24s; }
+.saint-hero__content > :nth-child(4) { animation-delay: 0.36s; }
+@keyframes saint-text-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+.site .saint-hero__eyebrow {
+  margin: 0;
+  font-variant-numeric: lining-nums;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(26px, 3.4vw, 52px);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: #E4C77F;
+}
+.site .saint-hero__eyebrow::after {
+  content: "";
+  width: clamp(40px, 6vw, 90px);
+  height: 1px;
+  background: linear-gradient(90deg, #E4C77F, transparent);
+}
+.site .saint-hero__title {
+  margin: 18px 0 0;
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(34px, 4.6vw, 72px);
+  line-height: 1.02;
+  letter-spacing: -0.005em;
+  color: #fff;
+}
+.site .saint-hero__title span {
+  display: block;
+  margin-top: 12px;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 0.56em;
+  line-height: 1.15;
+  color: rgba(255, 255, 255, 0.9);
+}
+.site .saint-hero__date {
+  margin: 22px 0 0;
+  font-variant-numeric: lining-nums;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(18px, 1.7vw, 26px);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #E4C77F;
+}
+.site .saint-hero__date span + span::before {
+  content: "";
+  display: inline-block;
+  width: 22px;
+  height: 1px;
+  margin-right: 14px;
+  vertical-align: middle;
+  background: rgba(228, 199, 127, 0.7);
+}
+.site .saint-hero__day { color: #fff; letter-spacing: 0.03em; }
+.saint-hero__cta {
+  margin-top: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 26px;
+  border-radius: var(--r-pill);
+  background: #E4C77F;
+  color: #1c140c;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  text-shadow: none;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  transition: background var(--t), transform var(--t), box-shadow var(--t);
+}
+.saint-hero__cta:hover { background: #F0D791; transform: translateY(-1px); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4); }
+.saint-hero__cta svg { transition: transform var(--t); }
+.saint-hero__cta:hover svg { transform: translateX(3px); }
+.saint-hero__cta:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+/* schermi verticali o quasi quadrati: testo centrato in basso, su un velo scuro, sopra la veste del santo */
+@media (max-aspect-ratio: 11/10) {
+  .saint-hero__content {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    padding: 120px var(--gutter, 20px) calc(28px + env(safe-area-inset-bottom));
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(to top, rgba(12, 8, 5, 0.9) 0, rgba(12, 8, 5, 0.75) 55%, rgba(12, 8, 5, 0) 100%);
+  }
+  .site .saint-hero__eyebrow { font-size: clamp(24px, 7vw, 40px); }
+  .site .saint-hero__eyebrow::after { display: none; }
+  .site .saint-hero__title { margin-top: 10px; font-size: clamp(26px, 7.6vw, 46px); }
+  .site .saint-hero__title span { margin-top: 6px; font-size: 0.62em; }
+  .site .saint-hero__date { margin-top: 12px; justify-content: center; font-size: clamp(15px, 4.4vw, 22px); gap: 10px; }
+  .site .saint-hero__date span + span::before { width: 14px; margin-right: 10px; }
+  .saint-hero__cta { margin-top: 18px; padding: 12px 24px; }
+  /* la freccia lascerebbe poco spazio al testo: c'è già il pulsante */
+  .saint-hero__down { display: none; }
+}
+@media (max-aspect-ratio: 11/10) and (max-width: 860px) {
+  /* sopra la barra di navigazione in basso */
+  .saint-hero__content { padding-bottom: calc(64px + 26px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .saint-hero__content { transform: none; }
+  .saint-hero__content > * { animation: none; }
+}
+
 /* Menù sopra l'immagine iniziale (solo in homepage, finché la foto è sotto) */
 .topbar, .site-header {
   transition: background-color 0.35s ease, border-color 0.35s ease, backdrop-filter 0.35s ease;
@@ -2159,3 +2297,76 @@ select.lodate-capo__select { padding-left: 18px; }
 .site-header.is-over-hero .nav > div > button.nav-item.active { color: #fff; background: rgba(255, 255, 255, 0.14); }
 .site-header.is-over-hero .icon-btn { color: #fff; border-color: rgba(255, 255, 255, 0.38); }
 .site-header.is-over-hero .icon-btn:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.7); }
+
+/* Santo titolare: riquadro dell'anniversario e cronologia */
+.santo-anniversario {
+  margin: 0 0 40px;
+  padding: 28px 30px;
+  border-radius: var(--r-md);
+  background: linear-gradient(135deg, #1d140d 0%, #2b1d12 100%);
+  border: 1px solid rgba(201, 162, 74, 0.45);
+  color: rgba(255, 255, 255, 0.88);
+  scroll-margin-top: calc(var(--site-sticky-top, 139px) + 24px);
+}
+.site .santo-anniversario p { color: rgba(255, 255, 255, 0.86); }
+.site .santo-anniversario .santo-anniversario__eyebrow {
+  margin: 0;
+  font-family: var(--font-serif), Georgia, serif;
+  font-variant-numeric: lining-nums;
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.1;
+  color: #E4C77F;
+}
+.site .santo-anniversario .santo-anniversario__title {
+  margin: 6px 0 0;
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(26px, 3vw, 36px);
+  line-height: 1.1;
+  letter-spacing: 0;
+  color: #fff;
+}
+.site .santo-anniversario .santo-anniversario__date {
+  margin: 10px 0 16px;
+  font-family: var(--font-serif), Georgia, serif;
+  font-variant-numeric: lining-nums;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #E4C77F;
+}
+.site .santo-anniversario p:last-child { margin-bottom: 0; }
+.santo-anniversario__date span { white-space: nowrap; }
+
+.santo-timeline {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  border-left: 2px solid var(--rule);
+}
+.santo-timeline li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 12px;
+  padding: 10px 0 10px 22px;
+  margin: 0;
+}
+.santo-timeline li::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 17px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--rule-strong);
+}
+.santo-timeline__anno { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.santo-timeline__testo { color: var(--ink-soft); }
+.santo-timeline li.is-highlight::before { background: var(--gold); border-color: var(--gold); }
+.santo-timeline li.is-highlight .santo-timeline__anno { color: var(--gold-deep); }
+.santo-timeline li.is-highlight .santo-timeline__testo { color: var(--ink); font-weight: 600; }
+[data-theme="dark"] .santo-timeline li.is-highlight .santo-timeline__anno { color: var(--gold); }
