@@ -4,6 +4,8 @@ import { sizedImage } from "@/lib/image-url";
 import BookGrid from "@/components/BookGrid";
 import { LIBRI_SANT_ALFONSO as libri } from "@/lib/libri";
 import { serif } from "@/lib/fonts";
+import ParishEpigraph from "@/components/parrocchia/ParishEpigraph";
+import "@/app/parrocchia.css";
 
 /** Le tappe principali della vita di Sant'Alfonso. */
 const TAPPE: { anno: string; testo: string; evidenza?: boolean }[] = [
@@ -153,10 +155,13 @@ export default function SantoTitolarePage() {
                 ottenere la salvezza e tutte le grazie di cui abbiamo bisogno. Lo diceva con una frase rimasta
                 celebre: «Chi prega si salva, chi non prega si danna!».
               </p>
-              <blockquote>
-                Dio non nega ad alcuno la grazia della preghiera, con la quale si ottiene l&apos;aiuto a vincere
-                ogni concupiscenza e ogni tentazione.
-              </blockquote>
+              <ParishEpigraph reference="Sant'Alfonso Maria de' Liguori">
+                Dio non nega ad alcuno la grazia della preghiera,{" "}
+                <br />
+                con la quale si ottiene l&apos;aiuto{" "}
+                <br />
+                a vincere ogni concupiscenza e ogni tentazione.
+              </ParishEpigraph>
 
               <h2>Il maestro della morale e della misericordia</h2>
               <p>

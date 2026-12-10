@@ -29,6 +29,9 @@
   color: var(--gold);
 }
 .par-epigraph blockquote { margin: 0; }
+/* dentro un testo (es. Santo titolare): niente riquadro azzurro delle citazioni normali */
+.prose-parish .par-epigraph { margin: 2.2em 0; }
+.prose-parish .par-epigraph blockquote { padding: 0; background: none; border: 0; border-radius: 0; font-weight: 400; }
 .site .par-epigraph blockquote p {
   margin: 0 auto;
   max-width: 34em;
@@ -231,3 +234,10 @@
   background: #000;
 }
 .par-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+@media (max-width: 600px) {
+  /* nella colonna stretta del telefono i versi si distribuiscono da soli, la didascalia resta su una riga */
+  .prose-parish .par-epigraph blockquote br { display: none; }
+  .prose-parish .par-epigraph figcaption { gap: 0; letter-spacing: 0.1em; }
+  .prose-parish .par-epigraph figcaption::before,
+  .prose-parish .par-epigraph figcaption::after { display: none; }
+}
