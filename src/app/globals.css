@@ -2278,25 +2278,35 @@ select.lodate-capo__select { padding-left: 18px; }
   .saint-hero__content > * { animation: none; }
 }
 
-/* Menù sopra l'immagine iniziale (solo in homepage, finché la foto è sotto) */
+/* Menù sopra l'immagine iniziale (solo in homepage, vedi Header.tsx):
+   is-hero-top = in cima, trasparente; is-hero-photo = foto ancora dietro, barra scura piena */
 .topbar, .site-header {
-  transition: background-color 0.35s ease, border-color 0.35s ease, backdrop-filter 0.35s ease;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
-.topbar.is-over-hero { background: transparent; }
-.site-header.is-over-hero {
-  background: transparent;
-  border-bottom-color: transparent;
+.topbar.is-hero-top { background: transparent; }
+.topbar.is-hero-photo { background: #140f0b; }
+.site-header.is-hero-top,
+.site-header.is-hero-photo {
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
-.site-header.is-over-hero .nav > a,
-.site-header.is-over-hero .nav > div > button.nav-item { color: rgba(255, 255, 255, 0.88); }
-.site-header.is-over-hero .nav > a:hover,
-.site-header.is-over-hero .nav > div > button.nav-item:hover,
-.site-header.is-over-hero .nav > a.active,
-.site-header.is-over-hero .nav > div > button.nav-item.active { color: #fff; background: rgba(255, 255, 255, 0.14); }
-.site-header.is-over-hero .icon-btn { color: #fff; border-color: rgba(255, 255, 255, 0.38); }
-.site-header.is-over-hero .icon-btn:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.7); }
+.site-header.is-hero-top { background: transparent; border-bottom-color: transparent; }
+.site-header.is-hero-photo { background: #140f0b; border-bottom-color: rgba(228, 199, 127, 0.18); }
+.site-header:is(.is-hero-top, .is-hero-photo) .nav > a,
+.site-header:is(.is-hero-top, .is-hero-photo) .nav > div > button.nav-item { color: rgba(255, 255, 255, 0.88); }
+.site-header:is(.is-hero-top, .is-hero-photo) .nav > a:hover,
+.site-header:is(.is-hero-top, .is-hero-photo) .nav > div > button.nav-item:hover,
+.site-header:is(.is-hero-top, .is-hero-photo) .nav > a.active,
+.site-header:is(.is-hero-top, .is-hero-photo) .nav > div > button.nav-item.active { color: #fff; background: rgba(255, 255, 255, 0.14); }
+.site-header:is(.is-hero-top, .is-hero-photo) .icon-btn { color: #fff; border-color: rgba(255, 255, 255, 0.38); }
+.site-header:is(.is-hero-top, .is-hero-photo) .icon-btn:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.7); }
+
+/* Logo: entrambe le versioni sono già nella pagina, si mostra quella adatta allo sfondo */
+.brand__logo--dark { display: none; }
+[data-theme="dark"] .brand__logo--light,
+.site-header:is(.is-hero-top, .is-hero-photo) .brand__logo--light { display: none; }
+[data-theme="dark"] .brand__logo--dark,
+.site-header:is(.is-hero-top, .is-hero-photo) .brand__logo--dark { display: block; }
 
 /* Santo titolare: riquadro dell'anniversario e cronologia */
 .santo-anniversario {

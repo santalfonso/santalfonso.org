@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import AccountLink from "@/components/AccountLink";
 import NotificationCenter from "@/components/NotificationCenter";
+import { HERO_CHANGE_EVENT } from "@/lib/hero-bar";
 
 const parrocchiaItems = [
   { href: "/parrocchia/storia", label: "Storia della comunità" },
@@ -45,17 +46,29 @@ function subscribeTheme(onChange: () => void) {
   return () => obs.disconnect();
 }
 
-/** true quando si è scesi oltre l'immagine iniziale della homepage. */
-function subscribeScroll(onChange: () => void) {
+/**
+ * Aspetto del menù rispetto all'immagine iniziale della homepage (SaintHero):
+ * - "top": in cima alla pagina, trasparente sopra la foto;
+ * - "photo": si è scorso ma la foto è ancora dietro il menù: barra scura piena, mai semitrasparente
+ *   (un menù chiaro e trasparente sopra il dipinto diventa grigio e mostra il bordo della foto);
+ * - "none": la foto è passata (o non c'è): menù normale.
+ */
+type HeroBar = "none" | "top" | "photo";
+function subscribeHeroBar(onChange: () => void) {
   window.addEventListener("scroll", onChange, { passive: true });
   window.addEventListener("resize", onChange);
+  window.addEventListener(HERO_CHANGE_EVENT, onChange);
   return () => {
     window.removeEventListener("scroll", onChange);
     window.removeEventListener("resize", onChange);
+    window.removeEventListener(HERO_CHANGE_EVENT, onChange);
   };
 }
-function readPastHero(): boolean {
-  return window.scrollY > window.innerHeight - 180;
+function readHeroBar(): HeroBar {
+  const hero = document.querySelector(".saint-hero");
+  if (!hero) return "none";
+  if (window.scrollY <= 4) return "top";
+  return hero.getBoundingClientRect().bottom > 0 ? "photo" : "none";
 }
 
 function readTheme(): "light" | "dark" {
@@ -66,9 +79,10 @@ export default function Header() {
   const pathname = usePathname();
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const theme = useSyncExternalStore(subscribeTheme, readTheme, () => "light" as const);
-  // in homepage il menù è trasparente sopra la foto di Sant'Alfonso, finché non la si supera
-  const pastHero = useSyncExternalStore(subscribeScroll, readPastHero, () => false);
-  const overHero = pathname === "/" && !pastHero;
+  // in homepage il menù cambia aspetto sopra la foto di Sant'Alfonso
+  const heroBarState = useSyncExternalStore(subscribeHeroBar, readHeroBar, () => "top" as const);
+  const heroBar = pathname === "/" ? heroBarState : "none";
+  const barClass = heroBar === "none" ? "" : ` is-hero-${heroBar}`;
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   // cambio di pagina: il menù a tendina si chiude
@@ -106,7 +120,7 @@ export default function Header() {
 
   return (
     <>
-    <div className={`topbar${overHero ? " is-over-hero" : ""}`}>
+    <div className={`topbar${barClass}`}>
       <div className="container">
         <nav className="topbar__nav">
           {topbarItems.map((item) => (
@@ -121,18 +135,15 @@ export default function Header() {
         </nav>
       </div>
     </div>
-    <header className={`site-header${overHero ? " is-over-hero" : ""}`}>
+    <header className={`site-header${barClass}`}>
       <div className="container">
         <div className="site-header__bar">
           <Link href="/" className="brand">
+            {/* due loghi già caricati: cambiando tema o passando sopra la foto non si scarica niente */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={theme === "dark" || overHero ? "/logo-dark.avif" : "/logo-light.avif"}
-              alt="Sant'Alfonso"
-              width={661}
-              height={132}
-              className="brand__logo"
-            />
+            <img src="/logo-light.avif" alt="Sant'Alfonso" width={661} height={132} className="brand__logo brand__logo--light" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo-dark.avif" alt="Sant'Alfonso" width={661} height={132} className="brand__logo brand__logo--dark" />
           </Link>
 
           <nav className="nav">

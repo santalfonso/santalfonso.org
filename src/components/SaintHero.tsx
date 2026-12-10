@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { serif } from "@/lib/fonts";
+import { HERO_CHANGE_EVENT } from "@/lib/hero-bar";
 
 /**
  * Immagine iniziale della homepage: Sant'Alfonso a tutto schermo, con il menù sopra.
@@ -44,6 +45,10 @@ export default function SaintHero() {
     const el = ref.current;
     if (!el) return;
 
+    // il menù (Header) ricalcola il suo aspetto ora che la foto c'è, e di nuovo quando sparisce
+    window.dispatchEvent(new Event(HERO_CHANGE_EVENT));
+    const announceGone = () => window.dispatchEvent(new Event(HERO_CHANGE_EVENT));
+
     // il menù sta sopra la foto: la sezione risale della sua altezza
     const header = document.querySelector(".site-header");
     const measure = () => {
@@ -54,7 +59,10 @@ export default function SaintHero() {
     window.addEventListener("resize", measure);
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return () => window.removeEventListener("resize", measure);
+      return () => {
+        window.removeEventListener("resize", measure);
+        queueMicrotask(announceGone);
+      };
     }
 
     const finePointer = window.matchMedia("(pointer: fine)").matches;
@@ -99,6 +107,8 @@ export default function SaintHero() {
       window.removeEventListener("resize", measure);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("pointermove", onPointer);
+      // dopo lo smontaggio la foto non è più nella pagina
+      queueMicrotask(announceGone);
     };
   }, []);
 
