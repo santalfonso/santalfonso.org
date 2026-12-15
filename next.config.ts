@@ -16,6 +16,36 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()" },
 ];
 
+/**
+ * Indirizzi del vecchio sito Joomla (su Aruba fino a dicembre 2026), ancora indicizzati da Google
+ * e usati in link e condivisioni: rimandano in modo permanente alle pagine nuove.
+ * L'ordine conta: vince la prima regola che corrisponde, quindi le generiche stanno in fondo.
+ */
+const OLD = "/parrocchia/index.php";
+const OLD_SITE_REDIRECTS = [
+  { source: OLD, destination: "/" },
+  { source: `${OLD}/contatti`, destination: "/contatti" },
+  { source: `${OLD}/contatti-offcanvas`, destination: "/contatti" },
+  { source: `${OLD}/dove-siamo`, destination: "/dove-siamo" },
+  { source: `${OLD}/dove-siamo-offcanvas`, destination: "/dove-siamo" },
+  { source: `${OLD}/risorse/:path*`, destination: "/risorse" },
+  { source: `${OLD}/news/:path*`, destination: "/news" },
+  { source: `${OLD}/component/zoo/:path*`, destination: "/news" },
+  { source: `${OLD}/storia`, destination: "/parrocchia" },
+  { source: `${OLD}/storia/storia-parrocchia`, destination: "/parrocchia/storia" },
+  { source: `${OLD}/storia/santo-titolare`, destination: "/parrocchia/santo-titolare" },
+  { source: `${OLD}/storia/gruppi-parrocchiali`, destination: "/parrocchia/gruppi-parrocchiali" },
+  { source: `${OLD}/storia/servizi-parrocchiali`, destination: "/parrocchia/servizi-parrocchiali" },
+  { source: `${OLD}/storia/2015-12-06-15-42-55`, destination: "/parrocchia/visite-pontefici" },
+  { source: `${OLD}/storia/:path*`, destination: "/parrocchia" },
+  { source: `${OLD}/2-non-categorizzato/52-cinquantesimo`, destination: "/giubileo/indulgenza-plenaria" },
+  { source: `${OLD}/:path*`, destination: "/" },
+  // documenti e immagini caricati sul vecchio sito
+  { source: "/parrocchia/images/documenti/:path*", destination: "/risorse" },
+  { source: "/parrocchia/images/:path*", destination: "/" },
+  { source: "/parrocchia/media/:path*", destination: "/news" },
+].map((r) => ({ ...r, permanent: true }));
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   experimental: {
@@ -27,6 +57,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/admin/configurazioni", destination: "/admin/impostazioni/configurazioni", permanent: false },
+      ...OLD_SITE_REDIRECTS,
     ];
   },
   async headers() {
