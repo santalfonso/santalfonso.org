@@ -39,6 +39,8 @@ const OLD_SITE_REDIRECTS = [
   { source: `${OLD}/storia/2015-12-06-15-42-55`, destination: "/parrocchia/visite-pontefici" },
   { source: `${OLD}/storia/:path*`, destination: "/parrocchia" },
   { source: `${OLD}/2-non-categorizzato/52-cinquantesimo`, destination: "/giubileo/indulgenza-plenaria" },
+  { source: `${OLD}/2-non-categorizzato/48-privacy-policy`, destination: "/privacy-policy" },
+  { source: `${OLD}/2-non-categorizzato/47-cookie-policy`, destination: "/cookie-policy" },
   { source: `${OLD}/:path*`, destination: "/" },
   // documenti e immagini caricati sul vecchio sito
   { source: "/parrocchia/images/documenti/:path*", destination: "/risorse" },

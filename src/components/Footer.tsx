@@ -81,6 +81,11 @@ export default function Footer() {
             </ul>
           </div>
         </div>
+        {/* come sul vecchio sito: i due link centrati, in fondo, subito sopra il copyright */}
+        <nav className="footer-legal" aria-label="Note legali">
+          <Link href="/privacy-policy">Privacy policy</Link>
+          <Link href="/cookie-policy">Cookie policy</Link>
+        </nav>
         <div className="footer-bottom">
           <span>
             {`© ${new Date().getFullYear()} Parrocchia Sant'Alfonso Maria de' Liguori · Roma`}
