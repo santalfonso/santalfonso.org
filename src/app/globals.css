@@ -467,27 +467,6 @@ img { max-width: 100%; display: block; }
   border-top: 1px solid var(--rule);
 }
 @media (max-width: 600px) { .footer-bottom { flex-direction: column; gap: 12px; } }
-/* Privacy e Cookie policy: centrati, in maiuscolo, sopra il copyright (come sul vecchio sito) */
-.footer-legal {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 8px 28px;
-  padding: 28px 0 20px;
-  border-top: 1px solid var(--rule);
-}
-.footer-legal a {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-  text-decoration: none;
-  transition: color var(--t);
-}
-.footer-legal a:hover { color: var(--ink); }
-.footer-legal + .footer-bottom { border-top: 0; padding-top: 0; }
-
 /* Testi delle note legali: titoli interni più piccoli e link lunghi che vanno a capo */
 .legal-text h4 { margin: 1.4em 0 0.4em; font-size: 16px; font-weight: 600; color: var(--ink); }
 .legal-text a { overflow-wrap: anywhere; }
